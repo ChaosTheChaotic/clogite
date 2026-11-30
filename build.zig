@@ -1,5 +1,33 @@
 const std = @import("std");
 
+fn defExec(b: *std.Build, t: ?std.Build.ResolvedTarget, o: ?std.builtin.Optimize, m: *std.Build.Module) *std.Build.Step.Compile {
+    return b.addExecutable(.{
+        .name = "clogite",
+        .root_module = b.createModule(.{
+            // b.createModule defines a new module just like b.addModule but,
+            // unlike b.addModule, it does not expose the module to consumers of
+            // this package, which is why in this case we don't have to give it a name.
+            .root_source_file = b.path("src/main.zig"),
+            // Target and optimization levels must be explicitly wired in when
+            // defining an executable or library (in the root module), and you
+            // can also hardcode a specific target for an executable or library
+            // definition if desireable (e.g. firmware for embedded devices).
+            .target = t,
+            .optimize = o,
+            // List of modules available for import in source files part of the
+            // root module.
+            .imports = &.{
+                // Here "clogite" is the name you will use in your source code to
+                // import this module (e.g. `@import("clogite")`). The name is
+                // repeated because you are allowed to rename your imports, which
+                // can be extremely useful in case of collisions (which can happen
+                // importing modules from different packages).
+                .{ .name = "clogite", .module = m },
+            },
+        }),
+    });
+}
+
 // Although this function looks imperative, it does not perform the build
 // directly and instead it mutates the build graph (`b`) that will be then
 // executed by an external runner. The functions in `std.Build` implement a DSL
@@ -80,31 +108,7 @@ pub fn build(b: *std.Build) !void {
     //
     // If neither case applies to you, feel free to delete the declaration you
     // don't need and to put everything under a single module.
-    const exe = b.addExecutable(.{
-        .name = "clogite",
-        .root_module = b.createModule(.{
-            // b.createModule defines a new module just like b.addModule but,
-            // unlike b.addModule, it does not expose the module to consumers of
-            // this package, which is why in this case we don't have to give it a name.
-            .root_source_file = b.path("src/main.zig"),
-            // Target and optimization levels must be explicitly wired in when
-            // defining an executable or library (in the root module), and you
-            // can also hardcode a specific target for an executable or library
-            // definition if desireable (e.g. firmware for embedded devices).
-            .target = target,
-            .optimize = optimize,
-            // List of modules available for import in source files part of the
-            // root module.
-            .imports = &.{
-                // Here "clogite" is the name you will use in your source code to
-                // import this module (e.g. `@import("clogite")`). The name is
-                // repeated because you are allowed to rename your imports, which
-                // can be extremely useful in case of collisions (which can happen
-                // importing modules from different packages).
-                .{ .name = "clogite", .module = mod },
-            },
-        }),
-    });
+    const exe = defExec(b, target, optimize, mod);
     exe.lto = .full;
 
     if (!skip_rust) {
@@ -243,6 +247,12 @@ pub fn build(b: *std.Build) !void {
     const test_step = b.step("test", "Run tests");
     test_step.dependOn(&run_mod_tests.step);
     test_step.dependOn(&run_exe_tests.step);
+
+    const check = b.step("check", "Check if clogite compiles");
+
+    const exe_check = defExec(b, target, optimize, mod);
+
+    check.dependOn(&exe_check.step);
 
     // Just like flags, top level steps are also listed in the `--help` menu.
     //
