@@ -19,11 +19,47 @@ linkFarm "zig-packages" [
     };
   }
   {
-    name = "sqlite-3.48.0-F2R_a5moDgD2tN_4KB8PFBfXTBrwWp2wAvfPis0wwClE";
+    name = "cli-0.4.0-nGM5m7AQAQCI1x9m-vfTPk0vwfkSxK2Es2NdViVU0wFS";
+    path = fetchzip {
+      url = "https://codeload.github.com/baskingspot/cli/tar.gz/refs/tags/v0.4.0";
+      hash = "sha256-Jeqkjx4W0eLDTiEx/mKn556R0HjJZK/TG9VRuj+63yU=";
+    };
+  }
+  {
+    name = "lsp_kit-0.1.0-bi_PL-Q3DACOPBc4-eV-gS_URRAIoPydjMlChwZ588Ic";
     path = fetchgit {
-      url = "https://github.com/xuckless/zig-sqlite";
-      rev = "d9ea42582094a8a64b08202375b40210892990fc";
-      hash = "sha256-+2qiDlQux+yIw17Pjnkg49JFEdP5S0+WzAgQH2kmuOk=";
+      url = "https://github.com/zigtools/lsp-kit";
+      rev = "ec93c34e2d4a4abcfea52d95ee795940d92936c2";
+      hash = "sha256-+I9enntNdqAJ2vp6CpMypYM0QG1iqiS9viRG2hxe/00=";
+    };
+  }
+  {
+    name = "sqlite-3.48.0-F2R_azOoDgB4eu7BHE5c8WtBnKufFQnhD1xqD5TgTxg4";
+    path = fetchgit {
+      url = "https://github.com/vrischmann/zig-sqlite";
+      rev = "1eba1e490629897e71dc3a23aad6fe9a319e0c82";
+      hash = "sha256-9rLX7cTZr0YTqzIeEsdepiVVLJ40FiCp0vYa81Lg8vM=";
+    };
+  }
+  {
+    name = "stdx-0.9.0-CcWegtThFwARvox8LunoU1ss7b8GUI_gb_ci1qrwTxyJ";
+    path = fetchzip {
+      url = "https://codeload.github.com/baskingspot/stdx/tar.gz/refs/tags/v0.9.0";
+      hash = "sha256-VczvjKDTPzuxkBRaOZxy/gNRoBXANvet18fiMpefMVQ=";
+    };
+  }
+  {
+    name = "testingx-0.5.0-ib95-9FWAwAzwy03e-h52udEnWkVzuV-gCFJTp1IQ5rV";
+    path = fetchzip {
+      url = "https://codeload.github.com/baskingspot/testingx/tar.gz/refs/tags/v0.5.0";
+      hash = "sha256-82kd5cG3B++bjAB0Vkc/2zyMc4Age/9BP4m5STvZ7/0=";
+    };
+  }
+  {
+    name = "testingx-0.6.0-ib95-yaGAwC1_nvSTOk8ktbCgVfBtDAVTCjNKgXRxBeo";
+    path = fetchzip {
+      url = "https://codeload.github.com/baskingspot/testingx/tar.gz/refs/tags/v0.6.0";
+      hash = "sha256-0X34RSA8DEtTXV9i8eSQURvzaIl0jj4xy/dPPHRY0lo=";
     };
   }
   {
@@ -43,19 +79,18 @@ linkFarm "zig-packages" [
     };
   }
   {
-    name = "vaxis-0.6.0-BWNV_IoaDQDXEsN4nhfsjQlgU3EfkQqJqTGkAW-vjAi0";
+    name = "vaxis-0.6.0-BWNV_HeFFwB50aGtOrfZCbolmzma5iEFHNtPMm7DGxi5";
     path = fetchgit {
       url = "https://github.com/rockorager/libvaxis";
-      rev = "bb94364ce00a59044322d3d403d08e83d841d9d4";
-      hash = "sha256-usB34tlO3SlKVQFuJ4sz53MlsyqXnkCkzH8J2epNz6I=";
+      rev = "e596c1c44b6cf7669a020fb9a004cc6a65e5c534";
+      hash = "sha256-eSod5nbSXD9aFAvrGi7Ek81b4yLkYqYckt5gA+eyuCE=";
     };
   }
   {
-    name = "zigimg-0.1.0-8_eo2sBLGACBebrhQZUwRliZNSUyDn6szp99eip_6-Rw";
-    path = fetchgit {
-      url = "https://github.com/zigimg/zigimg";
-      rev = "734fa919fb15b7917d4eb124f53600348f4ffa30";
-      hash = "sha256-BT1kLSbTwTMEZ2C9cirNzodfPUoeWzUWnELW/LpI0w4=";
+    name = "ziglint-0.13.0-t0bwL8WODgAqUiDO-3PE_fgrITMB9ASbucUYTG4aIJ_S";
+    path = fetchzip {
+      url = "https://codeload.github.com/baskingspot/ziglint/tar.gz/8322c4c516066f043fd2c0b414ed1fc937d19570";
+      hash = "sha256-cDXZ6wkXP3gjPA0ftSknXolknJ9SE9ygbQIdP/XwgqY=";
     };
   }
 ]

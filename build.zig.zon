@@ -25,7 +25,7 @@
     .fingerprint = 0xd41ab08b7e2c1477, // Changing this has security and trust implications.
     // Tracks the earliest Zig version that the package considers to be a
     // supported use case.
-    .minimum_zig_version = "0.16.0",
+    .minimum_zig_version = "0.17.0",
     // This field is optional.
     // Each dependency must either provide a `url` and `hash`, or a `path`.
     // `zig build --fetch` can be used to fetch all dependencies of a package, recursively.
@@ -33,12 +33,12 @@
     // internet connectivity.
     .dependencies = .{
         .sqlite = .{
-            .url = "git+https://github.com/xuckless/zig-sqlite.git?ref=zig-0.17-fixes#d9ea42582094a8a64b08202375b40210892990fc",
-            .hash = "sqlite-3.48.0-F2R_a5moDgD2tN_4KB8PFBfXTBrwWp2wAvfPis0wwClE",
+            .url = "git+https://github.com/vrischmann/zig-sqlite#1eba1e490629897e71dc3a23aad6fe9a319e0c82",
+            .hash = "sqlite-3.48.0-F2R_azOoDgB4eu7BHE5c8WtBnKufFQnhD1xqD5TgTxg4",
         },
         .vaxis = .{
-            .url = "git+https://github.com/rockorager/libvaxis.git#bb94364ce00a59044322d3d403d08e83d841d9d4",
-            .hash = "vaxis-0.6.0-BWNV_IoaDQDXEsN4nhfsjQlgU3EfkQqJqTGkAW-vjAi0",
+            .url = "git+https://github.com/rockorager/libvaxis.git#e596c1c44b6cf7669a020fb9a004cc6a65e5c534",
+            .hash = "vaxis-0.6.0-BWNV_HeFFwB50aGtOrfZCbolmzma5iEFHNtPMm7DGxi5",
         },
     },
     .paths = .{
