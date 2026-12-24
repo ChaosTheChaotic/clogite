@@ -108,23 +108,48 @@ pub fn main(init: std.process.Init) !void {
         .view => {
             const alloc = ctx.alloc;
             ctx.db = try clogite.db.initDb(ctx);
+            const shell_arg = args.next();
+
             if (try clogite.tui.initTui(&ctx)) |selected_cmd| {
                 defer alloc.free(selected_cmd);
-                const shell_env = init.environ_map.get("SHELL") orelse null;
 
-                if (shell_env) |shell_path| {
-                    defer alloc.free(shell_path);
+                const ShellKind = enum { zsh, bash, other };
+                const detected_shell: ShellKind = blk: {
+                    if (shell_arg) |arg| {
+                        if (std.mem.eql(u8, arg, "zsh") or std.mem.endsWith(u8, arg, "/zsh")) break :blk .zsh;
+                        if (std.mem.eql(u8, arg, "bash") or std.mem.endsWith(u8, arg, "/bash")) break :blk .bash;
+                    }
 
-                    if (std.mem.endsWith(u8, shell_path, "zsh")) {
+                    if (init.environ_map.get("ZSH_VERSION")) |v| {
+                        alloc.free(v);
+                        break :blk .zsh;
+                    }
+                    if (init.environ_map.get("BASH_VERSION")) |v| {
+                        alloc.free(v);
+                        break :blk .bash;
+                    }
+
+                    if (init.environ_map.get("SHELL")) |shell_path| {
+                        defer alloc.free(shell_path);
+                        if (std.mem.endsWith(u8, shell_path, "zsh")) break :blk .zsh;
+                        if (std.mem.endsWith(u8, shell_path, "bash")) break :blk .bash;
+                    }
+
+                    break :blk .other;
+                };
+
+                switch (detected_shell) {
+                    .zsh => {
                         var stdout = std.Io.File.stdout().writer(init.io, &.{});
-
                         try stdout.interface.writeAll(selected_cmd);
                         try stdout.interface.flush();
-                    } else if (std.mem.endsWith(u8, shell_path, "bash")) {
+                    },
+                    .bash => {
                         // I dont know what to do for this one
-                    } else {
+                    },
+                    .other => {
                         // I dont know or think about other shells very often
-                    }
+                    },
                 }
             }
             return;
@@ -152,7 +177,7 @@ pub fn main(init: std.process.Init) !void {
                 \\}
                 \\
                 \\__clogite_history_widget() {
-                \\    local selected="$(clogite view)"
+                \\    local selected="$(clogite view zsh)"
                 \\    if [[ -n "$selected" ]]; then
                 \\        local mode="${selected[1]}"
                 \\        local cmd="${selected[2,-1]}"
